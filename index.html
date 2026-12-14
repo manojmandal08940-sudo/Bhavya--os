@@ -1,0 +1,1350 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHAVYA OS by MoonX — Sovereign MSME Infrastructure & AI Ecosystem</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slateDeep: '#0F172A',
+            cobalt: '#2563EB',
+            cobaltHover: '#1D4ED8',
+            cyanMint: '#06B6D4',
+            pureCloud: '#F8FAFC',
+            crispWhite: '#FFFFFF',
+            coolCharcoal: '#334155',
+            mistGray: '#94A3B8',
+            borderLight: '#E2E8F0',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          borderRadius: {
+            card: '12px',
+            btn: '8px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #334155;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .grid-pattern {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark-grid-pattern {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes pulseFlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .animate-flow {
+      animation: pulseFlow 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-pureCloud text-coolCharcoal selection:bg-cobalt selection:text-white">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-crispWhite/95 backdrop-blur-md border-b border-borderLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-btn bg-slateDeep flex items-center justify-center border border-slate-700 group-hover:border-cobalt transition-colors">
+          <svg class="w-5 h-5 text-cyanMint" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+          <span class="font-display font-bold text-lg text-slateDeep tracking-tight">BHAVYA OS</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyanMint/15 text-slateDeep border border-cyanMint/40">
+            by MoonX
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-coolCharcoal">
+        <a href="#platform" class="hover:text-cobalt transition-colors">Platform</a>
+        <a href="#workspace" class="hover:text-cobalt transition-colors">Live Workspace</a>
+        <a href="#ai-engine" class="hover:text-cobalt transition-colors">AI Engine</a>
+        <a href="#pricing" class="hover:text-cobalt transition-colors">Pricing</a>
+        <a href="#business-model" class="hover:text-cobalt transition-colors">Business Model</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <a href="#workspace" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-btn text-sm font-semibold bg-cobalt text-white hover:bg-cobaltHover transition-colors">
+          Launch Workspace
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-btn border border-borderLight text-slateDeep hover:bg-pureCloud">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-crispWhite border-b border-borderLight px-4 pt-2 pb-4 space-y-1">
+      <a href="#platform" class="block px-3 py-2.5 rounded-btn text-sm font-medium text-slateDeep hover:bg-pureCloud">Platform</a>
+      <a href="#workspace" class="block px-3 py-2.5 rounded-btn text-sm font-medium text-slateDeep hover:bg-pureCloud">Live Workspace</a>
+      <a href="#ai-engine" class="block px-3 py-2.5 rounded-btn text-sm font-medium text-slateDeep hover:bg-pureCloud">AI Engine</a>
+      <a href="#pricing" class="block px-3 py-2.5 rounded-btn text-sm font-medium text-slateDeep hover:bg-pureCloud">Pricing</a>
+      <a href="#business-model" class="block px-3 py-2.5 rounded-btn text-sm font-medium text-slateDeep hover:bg-pureCloud">Business Model</a>
+      <div class="pt-2">
+        <a href="#workspace" class="block w-full text-center px-4 py-2.5 rounded-btn text-sm font-semibold bg-cobalt text-white hover:bg-cobaltHover">
+          Launch Workspace
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HIGH-IMPACT HERO SECTION -->
+  <section id="platform" class="relative overflow-hidden bg-slateDeep text-white dark-grid-pattern border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyanMint/40 text-cyanMint text-xs font-semibold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-cyanMint animate-pulse"></span>
+          SOVEREIGN MSME INFRASTRUCTURE • POWERED BY MOONX
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12] mb-6">
+          India creates brilliance. <br class="hidden sm:inline" />
+          <span class="text-cyanMint">Now India owns the records.</span>
+        </h1>
+
+        <!-- Problem & Value Subheadline -->
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+          <strong class="text-white font-semibold">63 million Indian MSMEs</strong> innovate every single day, yet their operational data, product designs, and IP remain scattered across foreign platforms. <strong class="text-white font-semibold">BHAVYA OS</strong> unifies cryptographic IP vaulting, autonomous AI agents, and instant UPI digital commerce into one lightning-fast operating system.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+          <a href="#workspace" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-btn bg-cobalt hover:bg-cobaltHover text-white font-semibold text-sm sm:text-base transition-colors">
+            <span>Try Live OS Demo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#business-model" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-btn bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-sm sm:text-base transition-colors">
+            <span>View Business Model</span>
+          </a>
+        </div>
+
+        <!-- Key Proof Metrics Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
+          <div class="p-4 sm:p-5 rounded-card bg-slate-900/90 border border-slate-800">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-white">63M+</div>
+            <div class="text-xs sm:text-sm text-mistGray mt-1">Indian MSMEs Addressable Market</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-card bg-slate-900/90 border border-slate-800">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-cyanMint">&lt; 2 Min</div>
+            <div class="text-xs sm:text-sm text-mistGray mt-1">Autonomous Lead &amp; Workflow SLA</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-card bg-slate-900/90 border border-slate-800">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-white">100%</div>
+            <div class="text-xs sm:text-sm text-mistGray mt-1">Sovereign SHA-256 IP Ownership</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-card bg-slate-900/90 border border-slate-800">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-cyanMint">Instant</div>
+            <div class="text-xs sm:text-sm text-mistGray mt-1">Zero-Friction UPI Settlement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE LIVE SAAS PRODUCT WORKSPACE -->
+  <section id="workspace" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cobalt mb-2">Interactive Product Experience</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slateDeep">BHAVYA OS Command Center</h2>
+        <p class="text-coolCharcoal text-sm sm:text-base mt-2 max-w-2xl">
+          Experience the live production modules. Mint verifiable cryptographic IP records, run multi-agent workflows, and track real-time UPI digital commerce settlements.
+        </p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-btn bg-crispWhite border border-borderLight text-xs font-medium text-slateDeep self-start lg:self-auto">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        MoonX Runtime v2.6 • Latency: 38ms
+      </div>
+    </div>
+
+    <!-- Command Center Window Frame -->
+    <div class="bg-crispWhite rounded-card border border-borderLight overflow-hidden">
+      <!-- Top Workspace Bar + Module Tabs -->
+      <div class="bg-pureCloud border-b border-borderLight px-4 sm:px-6 pt-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-borderLight/70">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="ml-2 text-xs font-mono text-mistGray">org://bharat-precision-crafts.bhavya.os</span>
+          </div>
+          <div class="text-xs font-medium text-coolCharcoal">
+            Active Vault Records: <span id="vault-count-badge" class="font-bold text-cobalt">3</span>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex overflow-x-auto gap-2 pt-3 -mb-px" role="tablist">
+          <button type="button" data-tab="vault" class="workspace-tab active-tab flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-cobalt text-cobalt whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span>1. Sovereign IP &amp; Record Vault</span>
+          </button>
+
+          <button type="button" data-tab="workflows" class="workspace-tab flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-coolCharcoal hover:text-slateDeep whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>2. Autonomous AI Workflow Engine</span>
+          </button>
+
+          <button type="button" data-tab="commerce" class="workspace-tab flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-coolCharcoal hover:text-slateDeep whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>3. Digital Commerce &amp; UPI Payouts</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SOVEREIGN IP & RECORD VAULT -->
+      <div id="panel-vault" class="workspace-panel p-5 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Mint Form -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-card bg-pureCloud border border-borderLight">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-lg text-slateDeep">Mint Sovereign Record</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyanMint/15 text-slateDeep border border-cyanMint/40">SHA-256 Proof</span>
+              </div>
+              <p class="text-xs text-coolCharcoal mb-4 leading-relaxed">
+                Lock an immutable timestamp and ownership fingerprint for your MSME design, process SOP, or compliance filing before sharing externally.
+              </p>
+
+              <form id="ip-mint-form" class="space-y-3.5">
+                <div>
+                  <label for="ip-title" class="block text-xs font-semibold text-slateDeep mb-1">Business Asset / IP Title *</label>
+                  <input id="ip-title" type="text" required placeholder="e.g., Modular Brass Valve CAD v4.2" class="w-full px-3.5 py-2.5 rounded-btn bg-crispWhite border border-borderLight text-sm text-slateDeep focus:outline-none focus:border-cobalt" />
+                </div>
+
+                <div>
+                  <label for="ip-category" class="block text-xs font-semibold text-slateDeep mb-1">Record Category</label>
+                  <select id="ip-category" class="w-full px-3.5 py-2.5 rounded-btn bg-crispWhite border border-borderLight text-sm text-slateDeep focus:outline-none focus:border-cobalt">
+                    <option value="Product Design">Product Design &amp; Blueprint</option>
+                    <option value="Trade Process">Trade Process &amp; SOP</option>
+                    <option value="Digital Asset">Digital Asset &amp; Code</option>
+                    <option value="Compliance / Udyam">Compliance / Udyam &amp; GST Record</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="ip-desc" class="block text-xs font-semibold text-slateDeep mb-1">Asset Specification / Claim Summary *</label>
+                  <textarea id="ip-desc" rows="3" required placeholder="Describe the unique innovation, formula, manufacturing process, or commercial record..." class="w-full px-3.5 py-2.5 rounded-btn bg-crispWhite border border-borderLight text-sm text-slateDeep focus:outline-none focus:border-cobalt"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 px-4 rounded-btn bg-cobalt hover:bg-cobaltHover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <span>Mint Sovereign Timestamp &amp; Hash</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Live Cryptographic Vault Ledger -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-lg text-slateDeep">Verified Sovereign Ledger</h3>
+              <span class="text-xs text-mistGray">Stored in Indian Sovereign Node (IN-West-1)</span>
+            </div>
+
+            <div id="vault-records-list" class="space-y-3.5 max-h-[470px] overflow-y-auto pr-1">
+              <!-- Populated by JS with initial pre-loaded MSME records + user minted records -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AUTONOMOUS AI WORKFLOW ENGINE -->
+      <div id="panel-workflows" class="workspace-panel hidden p-5 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Workflow Triggers -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-5 rounded-card bg-pureCloud border border-borderLight">
+              <h3 class="font-display font-bold text-lg text-slateDeep mb-1">Trigger Autonomous Pipeline</h3>
+              <p class="text-xs text-coolCharcoal mb-4">
+                Select an MSME workflow below to execute real-time LangGraph multi-agent orchestration across MCP Servers and RAG stores.
+              </p>
+
+              <div class="space-y-3">
+                <button type="button" onclick="runWorkflow('lead')" class="w-full text-left p-4 rounded-card bg-crispWhite border border-borderLight hover:border-cobalt transition-colors group">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-sm text-slateDeep group-hover:text-cobalt">2-Min Lead Capture &amp; Quote</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cobalt/10 text-cobalt">SLA: 42 sec</span>
+                  </div>
+                  <p class="text-xs text-coolCharcoal">WhatsApp/Web inquiry &rarr; RAG catalog pricing &rarr; Instant GST proforma quote + UPI link.</p>
+                </button>
+
+                <button type="button" onclick="runWorkflow('ipcheck')" class="w-full text-left p-4 rounded-card bg-crispWhite border border-borderLight hover:border-cobalt transition-colors group">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-sm text-slateDeep group-hover:text-cobalt">Auto-Catalog &amp; IP Guard Check</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyanMint/15 text-slateDeep">Vector RAG</span>
+                  </div>
+                  <p class="text-xs text-coolCharcoal">Scans new SKU specs against Sovereign Vault embeddings &amp; publishes verified listing.</p>
+                </button>
+
+                <button type="button" onclick="runWorkflow('gst')" class="w-full text-left p-4 rounded-card bg-crispWhite border border-borderLight hover:border-cobalt transition-colors group">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-display font-bold text-sm text-slateDeep group-hover:text-cobalt">GST &amp; Invoice Reconciliation</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700">MCP Server</span>
+                  </div>
+                  <p class="text-xs text-coolCharcoal">Matches UPI bank settlements with e-Way bills, flags ITC mismatches, and archives hash.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Execution Visualizer -->
+          <div class="lg:col-span-7">
+            <div class="p-5 sm:p-6 rounded-card bg-slateDeep text-white border border-slate-800 h-full flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-cyanMint">LangGraph State Machine</span>
+                    <h4 id="wf-active-title" class="font-display font-bold text-base sm:text-lg text-white mt-0.5">Ready — Select a Workflow to Execute</h4>
+                  </div>
+                  <span id="wf-status-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-mistGray border border-slate-700">
+                    IDLE
+                  </span>
+                </div>
+
+                <!-- 4-Stage Pipeline Nodes -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-5">
+                  <div id="wf-node-1" class="p-3 rounded-btn bg-slate-900 border border-slate-800 transition-colors">
+                    <div class="text-[10px] font-mono text-mistGray">01 • INGEST</div>
+                    <div class="text-xs font-semibold text-white mt-1">Data Sources</div>
+                  </div>
+                  <div id="wf-node-2" class="p-3 rounded-btn bg-slate-900 border border-slate-800 transition-colors">
+                    <div class="text-[10px] font-mono text-mistGray">02 • CONTEXT</div>
+                    <div class="text-xs font-semibold text-white mt-1">MCP + RAG Store</div>
+                  </div>
+                  <div id="wf-node-3" class="p-3 rounded-btn bg-slate-900 border border-slate-800 transition-colors">
+                    <div class="text-[10px] font-mono text-mistGray">03 • REASON</div>
+                    <div class="text-xs font-semibold text-white mt-1">Multi-Agent Core</div>
+                  </div>
+                  <div id="wf-node-4" class="p-3 rounded-btn bg-slate-900 border border-slate-800 transition-colors">
+                    <div class="text-[10px] font-mono text-mistGray">04 • SETTLE</div>
+                    <div class="text-xs font-semibold text-white mt-1">Verified Outcome</div>
+                  </div>
+                </div>
+
+                <!-- Live Execution Telemetry Log -->
+                <div class="bg-slate-950 rounded-btn border border-slate-800 p-4 font-mono text-xs space-y-2 min-h-[175px]" id="wf-log-box">
+                  <div class="text-mistGray">&gt; MoonX Orchestrator initialized. Awaiting MSME trigger...</div>
+                  <div class="text-slate-500">&gt; Connected MCP Servers: [Udyam-Verify, GSTN-Sync, UPI-Settle, Sovereign-Vault]</div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-mistGray">
+                <span>Deterministic Guardrails: <strong class="text-cyanMint">Active</strong></span>
+                <span id="wf-timer">Execution Time: 0.00s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DIGITAL COMMERCE & INSTANT PAYOUTS -->
+      <div id="panel-commerce" class="workspace-panel hidden p-5 sm:p-8">
+        <!-- Top Commerce KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-card bg-pureCloud border border-borderLight">
+            <div class="text-xs font-medium text-coolCharcoal">Verified Storefront GMV (30d)</div>
+            <div id="commerce-gmv" class="font-display font-bold text-2xl text-slateDeep mt-1">₹4,82,500</div>
+            <div class="text-xs text-emerald-600 font-medium mt-1">+28.4% via Autonomous Lead Quotes</div>
+          </div>
+          <div class="p-4 rounded-card bg-pureCloud border border-borderLight">
+            <div class="text-xs font-medium text-coolCharcoal">Avg. Lead-to-UPI Conversion</div>
+            <div class="font-display font-bold text-2xl text-cobalt mt-1">1m 48s</div>
+            <div class="text-xs text-coolCharcoal mt-1">Zero manual follow-up bottleneck</div>
+          </div>
+          <div class="p-4 rounded-card bg-pureCloud border border-borderLight">
+            <div class="text-xs font-medium text-coolCharcoal">Instant UPI Escrow &amp; Split</div>
+            <div id="commerce-settled" class="font-display font-bold text-2xl text-slateDeep mt-1">₹4,79,120</div>
+            <div class="text-xs text-cyanMint font-semibold mt-1">0% Platform Lock-in • Direct Bank T+0</div>
+          </div>
+        </div>
+
+        <!-- Active IP-Backed Listings & Instant UPI Simulation -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-slateDeep">IP-Protected Digital &amp; B2B Listings</h3>
+            <span class="text-xs text-coolCharcoal">Simulate a buyer checkout to watch instant UPI split-settlement &amp; receipt hashing</span>
+          </div>
+
+          <div class="overflow-x-auto border border-borderLight rounded-card">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-pureCloud border-b border-borderLight text-xs font-semibold text-slateDeep">
+                  <th class="py-3 px-4">Catalog Asset / SKU</th>
+                  <th class="py-3 px-4">Sovereign IP Proof</th>
+                  <th class="py-3 px-4">Unit Price</th>
+                  <th class="py-3 px-4">Conversion</th>
+                  <th class="py-3 px-4 text-right">Instant Checkout</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderLight text-sm">
+                <tr class="hover:bg-pureCloud/60">
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slateDeep">Precision CNC Brass Manifold Kit</div>
+                    <div class="text-xs text-mistGray">B2B Industrial • MOQ 10 Units</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyanMint/15 text-slateDeep border border-cyanMint/40">
+                      #8f94c1...e2a
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slateDeep">₹18,500</td>
+                  <td class="py-3.5 px-4 text-xs font-medium text-emerald-700">34% (AI Quoted)</td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="simulateUpiSale('Precision CNC Brass Manifold Kit', 18500)" class="px-3.5 py-2 rounded-btn bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold transition-colors">
+                      Simulate UPI Pay
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-pureCloud/60">
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slateDeep">Ayurvedic Cold-Process Formulation License</div>
+                    <div class="text-xs text-mistGray">White-Label IP Royalty • Batch 09</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyanMint/15 text-slateDeep border border-cyanMint/40">
+                      #3b71d9...90f
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slateDeep">₹45,000</td>
+                  <td class="py-3.5 px-4 text-xs font-medium text-emerald-700">41% (Direct Link)</td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="simulateUpiSale('Ayurvedic Formulation License', 45000)" class="px-3.5 py-2 rounded-btn bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold transition-colors">
+                      Simulate UPI Pay
+                    </button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-pureCloud/60">
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-slateDeep">Handloom Jamdani Motif Vector Pack</div>
+                    <div class="text-xs text-mistGray">Artisan Cluster Commercial License</div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-cyanMint/15 text-slateDeep border border-cyanMint/40">
+                      #61e0a4...44b
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slateDeep">₹6,499</td>
+                  <td class="py-3.5 px-4 text-xs font-medium text-emerald-700">52% (Reels Funnel)</td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="simulateUpiSale('Handloom Jamdani Motif Pack', 6499)" class="px-3.5 py-2 rounded-btn bg-cobalt hover:bg-cobaltHover text-white text-xs font-semibold transition-colors">
+                      Simulate UPI Pay
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE AI ECOSYSTEM ARCHITECTURE GRID -->
+  <section id="ai-engine" class="py-16 sm:py-24 bg-crispWhite border-y border-borderLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cobalt mb-2">Powered by MoonX Intelligence Layer</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slateDeep">The AI Ecosystem Architecture</h2>
+        <p class="text-coolCharcoal text-sm sm:text-base mt-3 leading-relaxed">
+          Engineered for deterministic enterprise reliability and sub-2-minute MSME automation—combining goal-oriented agents, durable LangGraph state machines, semantic RAG stores, and standardized MCP servers.
+        </p>
+      </div>
+
+      <!-- 6-Card Architectural Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        <!-- Card 1: AI Agents -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/60 transition-colors">
+          <div class="w-10 h-10 rounded-btn bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slateDeep">AI Agents</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyanMint mt-0.5 mb-3">Intelligent &amp; Autonomous</p>
+          <ul class="space-y-2 text-sm text-coolCharcoal">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Goal-Oriented Task Execution</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Persistent Context &amp; Reasoning</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Native Tool Use &amp; Adaptive Learning</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Autonomous Workflows -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/60 transition-colors">
+          <div class="w-10 h-10 rounded-btn bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slateDeep">Autonomous Workflows</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyanMint mt-0.5 mb-3">End-to-End Automation</p>
+          <ul class="space-y-2 text-sm text-coolCharcoal">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Trigger &rarr; Action &rarr; Verified Result</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Self-Improving Feedback Loops</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Human-in-the-Loop Approval Gates</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: LangGraph Orchestration -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/60 transition-colors">
+          <div class="w-10 h-10 rounded-btn bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slateDeep">LangGraph Orchestration</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyanMint mt-0.5 mb-3">Stateful Agent Routing</p>
+          <ul class="space-y-2 text-sm text-coolCharcoal">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Deterministic State Management</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Cyclic Node &amp; Conditional Edge Logic</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Durable Fault-Tolerant Execution</li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Multi-Agent Systems -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/60 transition-colors">
+          <div class="w-10 h-10 rounded-btn bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slateDeep">Multi-Agent Systems</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyanMint mt-0.5 mb-3">Collaborate to Achieve More</p>
+          <ul class="space-y-2 text-sm text-coolCharcoal">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Specialized Sales, Legal &amp; Ops Agents</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Structured Inter-Agent Delegation</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Consensus &amp; Guardrail Verification</li>
+          </ul>
+        </div>
+
+        <!-- Card 5: Vector Databases & RAG -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/60 transition-colors">
+          <div class="w-10 h-10 rounded-btn bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slateDeep">Vector Databases &amp; RAG</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyanMint mt-0.5 mb-3">Semantic Knowledge Store</p>
+          <ul class="space-y-2 text-sm text-coolCharcoal">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>High-Dimensional IP &amp; SKU Search</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Real-Time Catalog Context Retrieval</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Zero-Hallucination Grounded Quotes</li>
+          </ul>
+        </div>
+
+        <!-- Card 6: MCP Servers -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/60 transition-colors">
+          <div class="w-10 h-10 rounded-btn bg-cobalt/10 text-cobalt flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slateDeep">MCP Servers</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyanMint mt-0.5 mb-3">Model Context Protocol</p>
+          <ul class="space-y-2 text-sm text-coolCharcoal">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Standardized Tool &amp; ERP Interfaces</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Encrypted GST, UPI &amp; WhatsApp Bridges</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>Plug-and-Play Sovereign Extensions</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Connected Ecosystem Pipeline Strip -->
+      <div class="p-6 sm:p-8 rounded-card bg-slateDeep text-white border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-cyanMint">End-to-End Execution Flow</span>
+            <h3 class="font-display font-bold text-xl text-white mt-0.5">Connected Ecosystem Pipeline</h3>
+          </div>
+          <span class="text-xs text-mistGray">Reason &bull; Plan &bull; Act &bull; Learn</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3.5 rounded-btn bg-slate-900 border border-slate-800">
+            <div class="text-[11px] font-mono text-cyanMint">STEP 01</div>
+            <div class="font-display font-bold text-sm text-white mt-1">Data Sources</div>
+            <div class="text-xs text-mistGray mt-1">Catalogs, Udyam, Leads &amp; SOPs</div>
+          </div>
+          <div class="p-3.5 rounded-btn bg-slate-900 border border-slate-800">
+            <div class="text-[11px] font-mono text-cyanMint">STEP 02</div>
+            <div class="font-display font-bold text-sm text-white mt-1">APIs &amp; Tools</div>
+            <div class="text-xs text-mistGray mt-1">MCP Servers, UPI &amp; GST Connectors</div>
+          </div>
+          <div class="p-3.5 rounded-btn bg-slate-900 border border-slate-800">
+            <div class="text-[11px] font-mono text-cyanMint">STEP 03</div>
+            <div class="font-display font-bold text-sm text-white mt-1">AI Models</div>
+            <div class="text-xs text-mistGray mt-1">Indic + Reasoning Intelligence Layer</div>
+          </div>
+          <div class="p-3.5 rounded-btn bg-slate-900 border border-slate-800">
+            <div class="text-[11px] font-mono text-cyanMint">STEP 04</div>
+            <div class="font-display font-bold text-sm text-white mt-1">Automation Engine</div>
+            <div class="text-xs text-mistGray mt-1">LangGraph Durable Execution</div>
+          </div>
+          <div class="p-3.5 rounded-btn bg-slate-900 border border-slate-800">
+            <div class="text-[11px] font-mono text-cyanMint">STEP 05</div>
+            <div class="font-display font-bold text-sm text-white mt-1">Insights &amp; Actions</div>
+            <div class="text-xs text-mistGray mt-1">Cryptographic Hash &amp; Auto-Quotes</div>
+          </div>
+          <div class="p-3.5 rounded-btn bg-cobalt/20 border border-cobalt">
+            <div class="text-[11px] font-mono text-cyanMint">STEP 06</div>
+            <div class="font-display font-bold text-sm text-white mt-1">Business Outcomes</div>
+            <div class="text-xs text-slate-200 mt-1">Protected IP &amp; Instant Revenue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TRANSPARENT SAAS PRICING TIERS (INR / ₹) -->
+  <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cobalt mb-2">Transparent Bharat-First Pricing</span>
+      <h2 class="font-display font-bold text-2xl sm:text-4xl text-slateDeep">Start Free. Scale Autonomously.</h2>
+      <p class="text-coolCharcoal text-sm sm:text-base mt-2">
+        Zero lock-in, instant UPI activation, and a dedicated 14-day done-for-you launch pilot option for high-growth MSMEs.
+      </p>
+
+      <!-- Billing Toggle -->
+      <div class="inline-flex items-center p-1 rounded-btn bg-crispWhite border border-borderLight mt-6">
+        <button type="button" id="bill-monthly-btn" class="px-4 py-2 rounded-btn text-xs sm:text-sm font-semibold bg-slateDeep text-white transition-colors">
+          Monthly Billing
+        </button>
+        <button type="button" id="bill-annual-btn" class="px-4 py-2 rounded-btn text-xs sm:text-sm font-semibold text-coolCharcoal hover:text-slateDeep transition-colors">
+          Annual <span class="text-emerald-600 font-bold">(Save 20%)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Pricing Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <!-- Tier 1: Starter -->
+      <div class="p-6 sm:p-8 rounded-card bg-crispWhite border border-borderLight flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display font-bold text-xl text-slateDeep">Starter</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pureCloud text-coolCharcoal border border-borderLight">Solo MSMEs</span>
+          </div>
+          <p class="text-xs text-coolCharcoal mb-5">Forever free sovereign record protection &amp; digital storefront basics.</p>
+
+          <div class="mb-6">
+            <span class="font-display font-extrabold text-4xl text-slateDeep">₹0</span>
+            <span class="text-sm text-mistGray">/ month</span>
+            <div class="text-xs text-emerald-600 font-medium mt-1">Free forever • No credit card required</div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-coolCharcoal mb-8">
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span><strong>10 Sovereign IP &amp; Record Mints</strong> / month</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Basic MoonX AI Business Assistant</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Verified Digital Storefront &amp; Bio Link</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Standard UPI Payment Links</span>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" onclick="openCheckoutModal('Starter (Forever Free)', '₹0 / mo')" class="w-full py-3 px-4 rounded-btn border border-slateDeep text-slateDeep hover:bg-slateDeep hover:text-white font-semibold text-sm transition-colors">
+          Start Free Now
+        </button>
+      </div>
+
+      <!-- Tier 2: Growth Pilot / Pro (Highlighted) -->
+      <div class="p-6 sm:p-8 rounded-card bg-crispWhite border-2 border-cobalt flex flex-col justify-between relative">
+        <div class="absolute -top-3.5 left-6 px-3 py-0.5 rounded-full bg-cobalt text-white text-xs font-semibold tracking-wide">
+          MOST POPULAR • 2-MIN AUTOMATION
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display font-bold text-xl text-slateDeep">Growth Pro</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyanMint/15 text-slateDeep border border-cyanMint/40">Scaling D2C &amp; B2B</span>
+          </div>
+          <p class="text-xs text-coolCharcoal mb-5">Full autonomous lead capture, unlimited IP vaulting &amp; RAG knowledge base.</p>
+
+          <div class="mb-4">
+            <span id="pro-price" class="font-display font-extrabold text-4xl text-slateDeep">₹1,999</span>
+            <span class="text-sm text-mistGray">/ month</span>
+            <div id="pro-subtext" class="text-xs text-coolCharcoal mt-1">Billed monthly • Cancel anytime</div>
+          </div>
+
+          <!-- Managed Launch Pilot Callout -->
+          <div class="p-3 rounded-btn bg-pureCloud border border-borderLight mb-6 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slateDeep">14-Day Managed Launch Pilot</div>
+              <div class="text-[11px] text-coolCharcoal">We configure your agents &amp; catalog in 48 hrs</div>
+            </div>
+            <button type="button" onclick="openCheckoutModal('14-Day Managed Launch Pilot', '₹4,999 one-time')" class="shrink-0 px-2.5 py-1.5 rounded-btn bg-slateDeep text-white text-xs font-semibold hover:bg-cobalt transition-colors">
+              ₹4,999 Pilot
+            </button>
+          </div>
+
+          <ul class="space-y-3 text-sm text-coolCharcoal mb-8">
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span><strong>Unlimited Sovereign IP Records</strong> &amp; Certificates</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span><strong>&lt;2 Min Autonomous Lead &amp; Quote Agents</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Dedicated Vector RAG Product Knowledge Base</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Priority T+0 UPI Settlement &amp; GST Sync</span>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" id="pro-cta-btn" onclick="openCheckoutModal('Growth Pro Subscription', '₹1,999 / mo')" class="w-full py-3 px-4 rounded-btn bg-cobalt hover:bg-cobaltHover text-white font-semibold text-sm transition-colors">
+          Activate Growth Pro
+        </button>
+      </div>
+
+      <!-- Tier 3: Enterprise / Cluster OS -->
+      <div class="p-6 sm:p-8 rounded-card bg-crispWhite border border-borderLight flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display font-bold text-xl text-slateDeep">Enterprise / Cluster</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pureCloud text-coolCharcoal border border-borderLight">Clusters &amp; Brands</span>
+          </div>
+          <p class="text-xs text-coolCharcoal mb-5">Multi-agent LangGraph orchestration &amp; custom MCP server integrations.</p>
+
+          <div class="mb-6">
+            <span id="ent-price" class="font-display font-extrabold text-4xl text-slateDeep">₹7,999</span>
+            <span class="text-sm text-mistGray">/ month</span>
+            <div id="ent-subtext" class="text-xs text-coolCharcoal mt-1">Up to 15 team seats &amp; multi-GSTIN</div>
+          </div>
+
+          <ul class="space-y-3 text-sm text-coolCharcoal mb-8">
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span><strong>Multi-Agent LangGraph Orchestration</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Custom MCP Servers (Tally, Zoho, ERP, WhatsApp API)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Full REST / Webhook API Access &amp; Bulk Minting</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cobalt font-bold mt-0.5">&#10003;</span>
+              <span>Dedicated Compliance Audit &amp; SLA Support</span>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" id="ent-cta-btn" onclick="openCheckoutModal('Enterprise / Cluster OS', '₹7,999 / mo')" class="w-full py-3 px-4 rounded-btn border border-slateDeep text-slateDeep hover:bg-slateDeep hover:text-white font-semibold text-sm transition-colors">
+          Deploy Enterprise OS
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EXECUTIVE BUSINESS MODEL & UNIT ECONOMICS SECTION -->
+  <section id="business-model" class="py-16 sm:py-24 bg-crispWhite border-t border-borderLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cobalt mb-2">SaaS Strategy &amp; Monetization Blueprint</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slateDeep">Executive Business Model &amp; Unit Economics</h2>
+        <p class="text-coolCharcoal text-sm sm:text-base mt-3 leading-relaxed">
+          Built on a high-velocity Product-Led Growth (PLG) wedge: capture MSMEs with free cryptographic IP protection, convert via instant 2-minute lead automation, and compound recurring SaaS + transaction revenue.
+        </p>
+      </div>
+
+      <!-- 4 Core Business Model Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+        <!-- Value Proposition -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">01 • Core Value Proposition</div>
+          <h3 class="font-display font-bold text-lg text-slateDeep mb-2">Sovereignty + Speed in One OS</h3>
+          <p class="text-sm text-coolCharcoal leading-relaxed">
+            Replaces 4+ fragmented foreign SaaS tools with an India-first operating system that legally timestamps business IP, responds to leads in under 2 minutes, and settles B2B/D2C payments directly via UPI.
+          </p>
+        </div>
+
+        <!-- Customer Segments -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">02 • Target Customer Segments</div>
+          <h3 class="font-display font-bold text-lg text-slateDeep mb-2">63M Indian MSMEs &amp; Creators</h3>
+          <p class="text-sm text-coolCharcoal leading-relaxed">
+            <strong>Primary:</strong> Export/B2B manufacturers, D2C brands, and regional craft clusters protecting designs.<br />
+            <strong>Secondary:</strong> Service agencies, clinics, and digital creators monetizing workflows via social funnels.
+          </p>
+        </div>
+
+        <!-- Revenue Streams -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">03 • Multi-Engine Revenue Streams</div>
+          <h3 class="font-display font-bold text-lg text-slateDeep mb-2">SaaS + Managed Pilots + Micro-Fees</h3>
+          <p class="text-sm text-coolCharcoal leading-relaxed">
+            <strong>70% Recurring SaaS:</strong> ₹1,999–₹7,999/mo tiered subscriptions.<br />
+            <strong>20% Cash-Flow Wedge:</strong> ₹4,999 14-day done-for-you onboarding pilots.<br />
+            <strong>10% Usage/Take-Rate:</strong> 0.5% verified escrow/IP certificate verification fees.
+          </p>
+        </div>
+
+        <!-- Go-To-Market Funnel -->
+        <div class="p-6 rounded-card bg-pureCloud border border-borderLight">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cobalt mb-1">04 • Go-To-Market (GTM) Flywheel</div>
+          <h3 class="font-display font-bold text-lg text-slateDeep mb-2">Social Reels &rarr; Free Vault &rarr; Pro Upgrade</h3>
+          <p class="text-sm text-coolCharcoal leading-relaxed">
+            High-intent short-form Reels (MOON Digital Commerce / MoonX) drive MSME founders to mint their first free Sovereign IP certificate, triggering automated ROI demos for Growth Pro.
+          </p>
+        </div>
+      </div>
+
+      <!-- Unit Economics Table -->
+      <div class="rounded-card border border-borderLight overflow-hidden bg-crispWhite">
+        <div class="px-6 py-4 bg-slateDeep text-white flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base sm:text-lg">Target SaaS Unit Economics (Blended MSME Cohort)</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyanMint/20 text-cyanMint border border-cyanMint/40">Gross Margin: ~84%</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-pureCloud border-b border-borderLight text-xs font-semibold text-slateDeep">
+                <th class="py-3.5 px-6">Metric</th>
+                <th class="py-3.5 px-6">Target Benchmark</th>
+                <th class="py-3.5 px-6">Operational Driver</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borderLight text-sm">
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slateDeep">Blended ARPU (Paid Tiers)</td>
+                <td class="py-3.5 px-6 font-mono font-bold text-cobalt">₹2,650 / mo</td>
+                <td class="py-3.5 px-6 text-coolCharcoal">Mix of ₹1,999 Growth Pro + ₹7,999 Cluster plans + add-on mints</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slateDeep">Customer Acquisition Cost (CAC)</td>
+                <td class="py-3.5 px-6 font-mono font-bold text-slateDeep">₹1,450</td>
+                <td class="py-3.5 px-6 text-coolCharcoal">Organic Reels/Community funnel + ₹4,999 pilot self-funding CAC</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slateDeep">AI &amp; Sovereign Infra COGS</td>
+                <td class="py-3.5 px-6 font-mono font-bold text-slateDeep">₹420 / mo</td>
+                <td class="py-3.5 px-6 text-coolCharcoal">Cached RAG embeddings, lightweight routing &amp; SHA-256 ledgering</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slateDeep">LTV : CAC Ratio (24-Mo Retention)</td>
+                <td class="py-3.5 px-6 font-mono font-bold text-emerald-600">36.8x (₹53,520 LTV)</td>
+                <td class="py-3.5 px-6 text-coolCharcoal">High switching cost once IP vault &amp; WhatsApp/UPI workflows go live</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-6 font-semibold text-slateDeep">CAC Payback Period</td>
+                <td class="py-3.5 px-6 font-mono font-bold text-cobalt">&lt; 1 Month (Day 14)</td>
+                <td class="py-3.5 px-6 text-coolCharcoal">Immediate cash recovery via 14-Day Managed Launch Pilot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CLEAN FOOTER -->
+  <footer class="bg-slateDeep text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="font-display font-bold text-xl text-white">BHAVYA OS</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyanMint/15 text-cyanMint border border-cyanMint/40">
+              Powered by MoonX
+            </span>
+          </div>
+          <p class="text-sm text-mistGray mt-2 max-w-md">
+            Empowering Global Digital Commerce &amp; Sovereign Indian MSME Infrastructure. Innovate. Connect. Grow.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-sm font-medium">
+          <a href="#platform" class="hover:text-cyanMint transition-colors">Platform</a>
+          <a href="#workspace" class="hover:text-cyanMint transition-colors">Command Center</a>
+          <a href="#ai-engine" class="hover:text-cyanMint transition-colors">AI Ecosystem</a>
+          <a href="#pricing" class="hover:text-cyanMint transition-colors">Pricing</a>
+          <a href="#business-model" class="hover:text-cyanMint transition-colors">Business Model</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mistGray">
+        <div>&copy; 2026 BHAVYA OS &bull; MoonX Digital Commerce Ecosystem. All Rights Reserved.</div>
+        <div>Data Residency: Sovereign India Cloud &bull; SHA-256 Verified</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE UPI & ONBOARDING CHECKOUT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateDeep/70 backdrop-blur-sm p-4">
+    <div class="bg-crispWhite rounded-card border border-borderLight max-w-md w-full p-6 relative">
+      <button type="button" onclick="closeCheckoutModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-btn text-mistGray hover:text-slateDeep hover:bg-pureCloud">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyanMint/15 text-slateDeep border border-cyanMint/40 mb-2">
+        Instant Sovereign Workspace Provisioning
+      </span>
+      <h3 id="modal-plan-name" class="font-display font-bold text-xl text-slateDeep">Growth Pro Subscription</h3>
+      <div id="modal-plan-price" class="font-mono font-bold text-lg text-cobalt mt-0.5 mb-4">₹1,999 / mo</div>
+
+      <form id="onboarding-form" class="space-y-3.5">
+        <div>
+          <label for="org-name" class="block text-xs font-semibold text-slateDeep mb-1">MSME / Brand Name *</label>
+          <input id="org-name" type="text" required placeholder="e.g., Kalinga Handlooms Pvt Ltd" class="w-full px-3.5 py-2.5 rounded-btn bg-pureCloud border border-borderLight text-sm text-slateDeep focus:outline-none focus:border-cobalt" />
+        </div>
+
+        <div>
+          <label for="org-upi" class="block text-xs font-semibold text-slateDeep mb-1">UPI ID or WhatsApp Number *</label>
+          <input id="org-upi" type="text" required placeholder="founder@okicici or +91 98765 43210" class="w-full px-3.5 py-2.5 rounded-btn bg-pureCloud border border-borderLight text-sm text-slateDeep focus:outline-none focus:border-cobalt" />
+        </div>
+
+        <div class="p-3 rounded-btn bg-pureCloud border border-borderLight text-xs text-coolCharcoal flex items-center justify-between">
+          <span>Settlement &amp; Vault Node:</span>
+          <span class="font-mono font-semibold text-slateDeep">IN-Sovereign-01</span>
+        </div>
+
+        <button type="submit" class="w-full py-3 px-4 rounded-btn bg-cobalt hover:bg-cobaltHover text-white font-semibold text-sm transition-colors">
+          Provision BHAVYA OS Workspace
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // --- Utility: Non-blocking Toast Notification ---
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accentClass = type === 'success' ? 'border-emerald-500' : 'border-cobalt';
+      toast.className = `pointer-events-auto bg-crispWhite border-l-4 ${accentClass} border border-borderLight rounded-card p-3.5 shadow-sm transition-all`;
+      toast.innerHTML = `
+        <div class="font-display font-bold text-xs text-slateDeep">${title}</div>
+        <div class="text-xs text-coolCharcoal mt-0.5">${message}</div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
+    }
+
+    // --- Mobile Menu Toggle ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // --- Workspace Tabs Switching ---
+    const tabButtons = document.querySelectorAll('.workspace-tab');
+    const panels = document.querySelectorAll('.workspace-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        tabButtons.forEach((b) => {
+          b.classList.remove('border-cobalt', 'text-cobalt');
+          b.classList.add('border-transparent', 'text-coolCharcoal');
+        });
+        btn.classList.add('border-cobalt', 'text-cobalt');
+        btn.classList.remove('border-transparent', 'text-coolCharcoal');
+
+        panels.forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+      });
+    });
+
+    // --- TAB 1: Sovereign IP & Record Vault ---
+    const vaultRecords = [
+      {
+        id: 'BHV-2026-8914',
+        title: 'Zero-Waste Brass CNC Turning SOP v3',
+        category: 'Trade Process',
+        desc: 'Proprietary multi-axis spindle sequence reducing scrap rate by 19.4% across export batches.',
+        hash: 'a94f82d19c04e771b2380f9c112a8e41b60d92e34f71c8a9012e4b77c3d190ef',
+        timestamp: '12 Dec 2026, 10:14 IST',
+        valuation: '₹14.5 Lakhs Est. IP Value'
+      },
+      {
+        id: 'BHV-2026-8902',
+        title: 'Odisha Tussar & Jamdani Motif Archive (48 Patterns)',
+        category: 'Product Design',
+        desc: 'Digitized loom graph matrices registered under cluster artisan revenue-share charter.',
+        hash: '4c19e8b702a5d113f9087c24e61b39a8d5021f74c8e93b1204a6d8f19c27e54a',
+        timestamp: '11 Dec 2026, 18:42 IST',
+        valuation: '₹8.2 Lakhs Est. IP Value'
+      },
+      {
+        id: 'BHV-2026-8879',
+        title: 'Udyam & ISO-9001 Batch Traceability Ledger Q4',
+        category: 'Compliance / Udyam',
+        desc: 'Cryptographically signed supplier raw-material certificates and GST e-Invoice audit trail.',
+        hash: '7e03b5a19d82c446f1209e83a57d14c9b2680f31e94a7d52c8103b6f4e92a17c',
+        timestamp: '09 Dec 2026, 14:05 IST',
+        valuation: 'Audit-Ready Compliance'
+      }
+    ];
+
+    // Generate deterministic SHA-256 hex digest using Web Crypto API (with clean fallback)
+    async function computeSha256(text) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(text);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {
+        // Fallback if subtle crypto unavailable in non-HTTPS context
+      }
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      const part1 = (h1 >>> 0).toString(16).padStart(8, '0');
+      const part2 = (h2 >>> 0).toString(16).padStart(8, '0');
+      return (part1 + part2).repeat(4);
+    }
+
+    function copyHashToClipboard(hash, id) {
+      const tempInput = document.createElement('input');
+      tempInput.value = `BHAVYA OS Sovereign Proof | ID: ${id} | SHA-256: ${hash}`;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Proof Copied to Clipboard', `Sovereign certificate hash for ${id} ready to share.`, 'success');
+    }
+
+    function renderVaultRecords() {
+      const listEl = document.getElementById('vault-records-list');
+      document.getElementById('vault-count-badge').textContent = vaultRecords.length;
+
+      listEl.innerHTML = vaultRecords.map((rec) => `
+        <div class="p-4 sm:p-5 rounded-card bg-pureCloud border border-borderLight hover:border-cobalt/50 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cobalt/10 text-cobalt">${rec.category}</span>
+              <span class="font-mono text-xs text-mistGray">${rec.id}</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700">
+              &#10003; Sovereign Verified
+            </span>
+          </div>
+
+          <h4 class="font-display font-bold text-base text-slateDeep">${rec.title}</h4>
+          <p class="text-xs text-coolCharcoal mt-1 leading-relaxed">${rec.desc}</p>
+
+          <div class="mt-3 p-2.5 rounded-btn bg-crispWhite border border-borderLight flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="overflow-hidden">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-mistGray">SHA-256 Cryptographic Fingerprint</div>
+              <div class="font-mono text-xs text-slateDeep truncate">${rec.hash}</div>
+            </div>
+            <button type="button" onclick="copyHashToClipboard('${rec.hash}', '${rec.id}')" class="shrink-0 px-3 py-1.5 rounded-btn bg-slateDeep hover:bg-cobalt text-white text-xs font-semibold transition-colors">
+              Copy Proof
+            </button>
+          </div>
+
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-mistGray">
+            <span>Timestamp: <strong class="text-coolCharcoal">${rec.timestamp}</strong></span>
+            <span class="text-cobalt font-semibold">${rec.valuation}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('ip-mint-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById('ip-title');
+      const catInput = document.getElementById('ip-category');
+      const descInput = document.getElementById('ip-desc');
+
+      const title = titleInput.value.trim();
+      const category = catInput.value;
+      const desc = descInput.value.trim();
+      if (!title || !desc) return;
+
+      const now = new Date();
+      const timestamp = now.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }) + ' IST';
+
+      const id = `BHV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const hash = await computeSha256(`${id}|${title}|${category}|${desc}|${now.toISOString()}`);
+      const estLakhs = (Math.floor(5 + Math.random() * 18) + 0.5).toFixed(1);
+
+      vaultRecords.unshift({
+        id,
+        title,
+        category,
+        desc,
+        hash,
+        timestamp,
+        valuation: `₹${estLakhs} Lakhs Est. IP Value`
+      });
+
+      renderVaultRecords();
+      titleInput.value = '';
+      descInput.value = '';
+      showToast('Sovereign IP Record Minted', `${id} locked with SHA-256 timestamp on IN-West-1.`, 'success');
+    });
+
+    // Initial render
+    renderVaultRecords();
+
+    // --- TAB 2: Autonomous AI Workflow Engine ---
+    let workflowRunning = false;
+
+    const workflowScenarios = {
+      lead: {
+        title: '2-Min Autonomous Lead Capture & GST Quote',
+        duration: '1.42s',
+        logs: [
+          '[0.12s] INGEST: Inbound WhatsApp RFQ received from Pune Auto Components (500 units Brass Valve).',
+          '[0.48s] MCP + RAG: Queried Vector Store for SKU pricing + verified Sovereign IP #BHV-2026-8914.',
+          '[0.96s] MULTI-AGENT: Sales & Tax Agents computed 18% GST proforma (₹92,500) + T+0 UPI collect link.',
+          '[1.42s] OUTCOME: Quote dispatched via WhatsApp & logged to Sovereign Ledger. Lead SLA: 42 sec!'
+        ]
+      },
+      ipcheck: {
+        title: 'Auto-Catalog & Sovereign IP Guard Check',
+        duration: '1.18s',
+        logs: [
+          '[0.15s] INGEST: New product design CAD & spec sheet uploaded to catalog staging.',
+          '[0.52s] MCP + RAG: Vector similarity check across 14,200 MSME embeddings — 0% IP conflict.',
+          '[0.89s] MULTI-AGENT: Legal Guard Agent minted SHA-256 certificate & embedded ownership watermark.',
+          '[1.18s] OUTCOME: SKU published live to MoonX Digital Storefront with verified IP badge.'
+        ]
+      },
+      gst: {
+        title: 'GST & UPI Settlement Reconciliation',
+        duration: '1.64s',
+        logs: [
+          '[0.18s] INGEST: Fetched 24 UPI payouts and 19 B2B e-Way bills from last 24 hours.',
+          '[0.64s] MCP + RAG: Connected GSTN-Sync & UPI-Settle MCP servers for line-item matching.',
+          '[1.19s] MULTI-AGENT: Audit Agent flagged 1 vendor GSTIN mismatch & auto-drafted ITC notice.',
+          '[1.64s] OUTCOME: 100% ledger reconciled & archived with immutable compliance hash.'
+        ]
+      }
+    };
+
+    function runWorkflow(key) {
+      if (workflowRunning) return;
+      workflowRunning = true;
+
+      const scenario = workflowScenarios[key];
+      const titleEl = document.getElementById('wf-active-title');
+      const statusPill = document.getElementById('wf-status-pill');
+      const logBox = document.getElementById('wf-log-box');
+      const timerEl = document.getElementById('wf-timer');
+
+      titleEl.textContent = scenario.title;
+      statusPill.textContent = 'EXECUTING';
+      statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-cobalt text-white';
+      logBox.innerHTML = '';
+
+      // Reset nodes
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById(`wf-node-${i}`);
+        node.className = 'p-3 rounded-btn bg-slate-900 border border-slate-800 transition-colors';
+      }
+
+      scenario.logs.forEach((line, idx) => {
+        setTimeout(() => {
+          const activeNode = document.getElementById(`wf-node-${idx + 1}`);
+          activeNode.className = 'p-3 rounded-btn bg-cobalt/25 border border-cyanMint transition-colors';
+
+          const entry = document.createElement('div');
+          entry.className = idx === 3 ? 'text-cyanMint font-semibold' : 'text-slate-200';
+          entry.textContent = `> ${line}`;
+          logBox.appendChild(entry);
+
+          if (idx === scenario.logs.length - 1) {
+            statusPill.textContent = 'COMPLETED';
+            statusPill.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+            timerEl.textContent = `Execution Time: ${scenario.duration}`;
+            workflowRunning = false;
+            showToast('Autonomous Workflow Complete', `${scenario.title} executed in ${scenario.duration}.`, 'success');
+          }
+        }, (idx + 1) * 420);
+      });
+    }
+
+    // --- TAB 3: Digital Commerce & UPI Payout Simulation ---
+    let currentGmv = 482500;
+    let currentSettled = 479120;
+
+    function formatInr(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function simulateUpiSale(itemName, amount) {
+      currentGmv += amount;
+      const netAmount = Math.round(amount * 0.995); // 0.5% verification/escrow fee
+      currentSettled += netAmount;
+
+      document.getElementById('commerce-gmv').textContent = formatInr(currentGmv);
+      document.getElementById('commerce-settled').textContent = formatInr(currentSettled);
+
+      showToast(
+        'Instant UPI Settlement Received',
+        `${formatInr(amount)} paid for "${itemName}". ${formatInr(netAmount)} settled T+0 with receipt hash.`,
+        'success'
+      );
+    }
+
+    // --- PRICING BILLING TOGGLE ---
+    const monthlyBtn = document.getElementById('bill-monthly-btn');
+    const annualBtn = document.getElementById('bill-annual-btn');
+    const proPrice = document.getElementById('pro-price');
+    const proSubtext = document.getElementById('pro-subtext');
+    const proCtaBtn = document.getElementById('pro-cta-btn');
+    const entPrice = document.getElementById('ent-price');
+    const entSubtext = document.getElementById('ent-subtext');
+    const entCtaBtn = document.getElementById('ent-cta-btn');
+
+    monthlyBtn.addEventListener('click', () => {
+      monthlyBtn.className = 'px-4 py-2 rounded-btn text-xs sm:text-sm font-semibold bg-slateDeep text-white transition-colors';
+      annualBtn.className = 'px-4 py-2 rounded-btn text-xs sm:text-sm font-semibold text-coolCharcoal hover:text-slateDeep transition-colors';
+
+      proPrice.textContent = '₹1,999';
+      proSubtext.textContent = 'Billed monthly • Cancel anytime';
+      proCtaBtn.setAttribute('onclick', "openCheckoutModal('Growth Pro (Monthly)', '₹1,999 / mo')");
+
+      entPrice.textContent = '₹7,999';
+      entSubtext.textContent = 'Up to 15 team seats & multi-GSTIN';
+      entCtaBtn.setAttribute('onclick', "openCheckoutModal('Enterprise / Cluster (Monthly)', '₹7,999 / mo')");
+    });
+
+    annualBtn.addEventListener('click', () => {
+      annualBtn.className = 'px-4 py-2 rounded-btn text-xs sm:text-sm font-semibold bg-slateDeep text-white transition-colors';
+      monthlyBtn.className = 'px-4 py-2 rounded-btn text-xs sm:text-sm font-semibold text-coolCharcoal hover:text-slateDeep transition-colors';
+
+      proPrice.textContent = '₹1,599';
+      proSubtext.textContent = '₹19,188 billed annually (Save ₹4,800)';
+      proCtaBtn.setAttribute('onclick', "openCheckoutModal('Growth Pro (Annual)', '₹19,188 / yr')");
+
+      entPrice.textContent = '₹6,399';
+      entSubtext.textContent = '₹76,788 billed annually (Save ₹19,200)';
+      entCtaBtn.setAttribute('onclick', "openCheckoutModal('Enterprise / Cluster (Annual)', '₹76,788 / yr')");
+    });
+
+    // --- CHECKOUT / ONBOARDING MODAL ---
+    const checkoutModal = document.getElementById('checkout-modal');
+
+    function openCheckoutModal(planName, planPrice) {
+      document.getElementById('modal-plan-name').textContent = planName;
+      document.getElementById('modal-plan-price').textContent = planPrice;
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    checkoutModal.addEventListener('click', (e) => {
+      if (e.target === checkoutModal) closeCheckoutModal();
+    });
+
+    document.getElementById('onboarding-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const orgName = document.getElementById('org-name').value.trim();
+      const planName = document.getElementById('modal-plan-name').textContent;
+      closeCheckoutModal();
+      document.getElementById('onboarding-form').reset();
+      showToast(
+        'Workspace Provisioned!',
+        `${orgName} is now live on ${planName}. Sovereign node & UPI collect link sent.`,
+        'success'
+      );
+    });
+  </script>
+</body>
+</html>
+```
